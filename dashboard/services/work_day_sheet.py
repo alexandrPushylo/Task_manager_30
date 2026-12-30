@@ -50,6 +50,7 @@ class WorkDayService(BaseService):
     @classmethod
     def prepare_workday_sheet(cls, date_: date) -> bool:
         if WorkDaySheet.objects.filter(date__gte=date_).count() < 14:
+            log.info("Prepare workday not completed")
             for i in range(21):
                 day = date.today() + timedelta(days=i)
                 if day.weekday() in (5, 6):
@@ -57,10 +58,10 @@ class WorkDayService(BaseService):
                 else:
                     status = True
                 WorkDaySheet.objects.update_or_create(date=day, defaults={'status': status})
-            log.info("Prepare workday completed")
+            log.info("Prepare workday done")
             return True
         else:
-            log.info("Prepare workday not completed")
+            log.info("Prepare workday completed")
             return False
 
     @classmethod
