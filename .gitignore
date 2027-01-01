@@ -343,3 +343,4 @@ fabric.properties
 .htaccess
 /dashboard/migrations
 .DS_Store
+.ollamassist
